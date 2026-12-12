@@ -1,243 +1,69 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PricePulse — Smart Pricing Intelligence</title>
-  <style>
-    :root {
-      --primary: #0f766e;
-      --primary-dark: #115e59;
-      --primary-light: #f0fdfa;
-      --bg: #f8fafc;
-      --card: #ffffff;
-      --text: #0f172a;
-      --muted: #64748b;
-      --border: #e2e8f0;
-      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
-    }
-    * { box-sizing: border-box; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
-    }
-    .topbar {
-      background: linear-gradient(135deg, #0f766e 0%, #065f46 100%);
-      color: #fff;
-      padding: 20px 24px;
-      box-shadow: 0 2px 8px rgba(15, 118, 110, 0.2);
-    }
-    .topbar-inner {
-      max-width: 1280px;
-      margin: 0 auto;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-    }
-    .brand { display: flex; align-items: center; gap: 10px; }
-    .brand-badge {
-      background: rgba(255,255,255,0.18);
-      padding: 6px 10px;
-      border-radius: 8px;
-      font-weight: 700;
-      font-size: 14px;
-      letter-spacing: 0.4px;
-    }
-    .topbar h1 { margin: 0; font-size: 22px; font-weight: 700; }
-    .topbar p { margin: 2px 0 0; font-size: 13px; opacity: 0.9; }
-    .store-pill {
-      background: rgba(255,255,255,0.16);
-      border: 1px solid rgba(255,255,255,0.28);
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 600;
-    }
-    .container { max-width: 1280px; margin: 0 auto; padding: 18px 20px 40px; }
-    .banner {
-      background: #fffbeb;
-      border: 1px solid #fcd34d;
-      color: #78350f;
-      padding: 10px 14px;
-      border-radius: 10px;
-      margin-bottom: 16px;
-      font-size: 12.5px;
-    }
-    .controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      align-items: center;
-      background: var(--card);
-      padding: 14px 16px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow);
-      margin-bottom: 16px;
-      font-size: 13px;
-    }
-    .controls label { display: flex; align-items: center; gap: 6px; font-weight: 600; color: #334155; }
-    input[type="number"], input[type="text"], select {
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      padding: 6px 10px;
-      font-size: 13px;
-      background: #fff;
-      color: var(--text);
-    }
-    input[type="file"] { font-size: 12px; max-width: 175px; }
-    .metrics {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 14px;
-      margin-bottom: 16px;
-    }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px 16px;
-      box-shadow: var(--shadow);
-    }
-    .card span { font-size: 12px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.3px; }
-    .card strong { display: block; font-size: 20px; margin-top: 6px; color: var(--text); }
-    .highlights {
-      background: var(--primary-light);
-      border: 1px solid #99f6e4;
-      border-radius: 12px;
-      padding: 12px 16px;
-      margin-bottom: 16px;
-      font-size: 13px;
-      color: #134e4a;
-    }
-    .table-wrap {
-      overflow-x: auto;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      box-shadow: var(--shadow);
-    }
-    table { width: 100%; border-collapse: collapse; min-width: 960px; }
-    th, td { border-bottom: 1px solid var(--border); padding: 11px 10px; text-align: left; font-size: 12.5px; vertical-align: top; }
-    th {
-      background: #f1f5f9;
-      font-weight: 700;
-      color: #334155;
-      font-size: 11.5px;
-      text-transform: uppercase;
-      letter-spacing: 0.3px;
-    }
-    tr:hover td { background: #f8fafc; }
-    .tag-over { background: #fee2e2; color: #b91c1c; padding: 3px 8px; border-radius: 999px; font-weight: 700; font-size: 11px; display: inline-block; }
-    .tag-under { background: #dcfce7; color: #15803d; padding: 3px 8px; border-radius: 999px; font-weight: 700; font-size: 11px; display: inline-block; }
-    .tag-comp { background: #e0f2fe; color: #0369a1; padding: 3px 8px; border-radius: 999px; font-weight: 700; font-size: 11px; display: inline-block; }
-    .sim-box {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 18px 20px;
-      margin-top: 18px;
-      box-shadow: var(--shadow);
-      font-size: 13.5px;
-    }
-    .sim-box h3 { margin: 0 0 12px; font-size: 16px; color: var(--primary-dark); }
-    button {
-      cursor: pointer;
-      padding: 6px 11px;
-      margin: 2px 3px 2px 0;
-      font-size: 12px;
-      font-weight: 600;
-      border-radius: 7px;
-      border: 1px solid #cbd5e1;
-      background: #fff;
-      color: #1e293b;
-      transition: all 0.15s ease;
-    }
-    button:hover { background: #f1f5f9; border-color: #94a3b8; }
-    .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
-    .btn-primary:hover { background: var(--primary-dark); border-color: var(--primary-dark); }
-    .btn-accept { background: #ecfdf5; color: #047857; border-color: #6ee7b7; }
-    .btn-accept:hover { background: #d1fae5; }
-    .btn-reject { background: #fef2f2; color: #b91c1c; border-color: #fca5a5; }
-    .btn-reject:hover { background: #fee2e2; }
-    .muted { color: var(--muted); font-size: 11.5px; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PricePulse — Smart Pricing Intelligence</title>
+<style>
+:root{color-scheme:dark;--bg:#0b0d1a;--card:#15182b;--line:#2a2f4d;--text:#eef0ff;--muted:#9aa1c4;--violet:#8b5cf6;--cyan:#22d3ee;--pink:#fb7185;--green:#34d399}
+*{box-sizing:border-box}
+body{margin:0;color:var(--text);font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(circle at 10% 0,#8b5cf644,transparent 35rem),radial-gradient(circle at 95% 10%,#22d3ee30,transparent 30rem),radial-gradient(circle at 50% 100%,#fb718522,transparent 35rem),var(--bg);background-attachment:fixed;min-height:100vh}
+main{max-width:1200px;margin:auto;padding:24px 14px 48px}
+h1{margin:0;font-size:clamp(2rem,7vw,3.4rem);line-height:1.1;letter-spacing:-.03em;background:linear-gradient(90deg,#c4b5fd,var(--cyan),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+h2,h3{margin:0}
+.muted{color:var(--muted);font-size:12px}
+.box,.card{background:#15182be6;border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 12px 32px #0006}
+.banner{margin:16px 0;font-size:12px;border-left:4px solid #fbbf24}
+.controls{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+input,select,button{font:inherit;color:var(--text);background:#0f1224;border:1px solid var(--line);border-radius:10px;padding:8px 12px;max-width:100%}
+button{cursor:pointer;font-weight:600}
+button:hover{border-color:var(--cyan)}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.primary{background:linear-gradient(90deg,#7c3aed,#0891b2);border:0}
+.accept{color:var(--green)}.reject{color:var(--pink)}
+.on{background:#ffffff1f;border-color:currentColor}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:16px 0}
+.metrics strong{display:block;font-size:24px;color:var(--cyan)}
+.grid{display:grid;gap:16px;margin:16px 0;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))}
+.card{--c:var(--cyan);border-top:3px solid var(--c)}
+.Overpriced{--c:var(--pink)}.Underpriced{--c:var(--green)}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.tag{color:var(--c);border:1px solid var(--c);border-radius:99px;padding:2px 10px;font-size:12px;font-weight:700;white-space:nowrap}
+.rec{background:linear-gradient(120deg,#8b5cf633,#22d3ee1f);border-radius:12px;padding:12px;margin:12px 0}
+.rec strong{font-size:28px}
+.ladder{position:relative;height:8px;margin:18px 8px 12px;background:#2a2f4d;border-radius:9px}
+.ladder i{position:absolute;top:0;height:8px;background:linear-gradient(90deg,#8b5cf6,#22d3ee)}
+.ladder b{position:absolute;top:-4px;width:16px;height:16px;margin-left:-8px;border-radius:50%;border:3px solid var(--bg);background:var(--c);box-shadow:0 0 10px var(--c)}
+.ladder b.s{background:#fff;box-shadow:0 0 8px #fff}
+details{margin:10px 0}summary{cursor:pointer;color:var(--cyan)}
+input[type=range]{width:100%;padding:0;margin:16px 0;accent-color:var(--violet)}
+.bad{color:var(--pink)}.good{color:var(--green)}
+</style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="brand">
-        <span class="brand-badge">PRICEPULSE</span>
-        <div>
-          <h1>Smart Pricing Intelligence</h1>
-          <p>Unit-price benchmarking, margin guardrails &amp; what-if profit simulation</p>
-        </div>
-      </div>
-      <div class="store-pill">Demo Store: GreenLeaf Organics</div>
-    </div>
-  </header>
-
-  <main class="container">
-    <div class="banner">
-      <strong>Data Transparency &amp; Sources (Mocked Starter Data):</strong> Uses synthetic starter files from <code>sample-data/price-pulse/</code> (<code>catalogue.csv</code>, <code>competitor_listing.csv</code> observed <code>2026-12-04</code> to <code>2026-12-05</code>, and <code>sales_history.csv</code> for <code>2026-09</code> to <code>2026-11</code>). Competitor listings are synthetic hackathon sample data, not live scraped feeds.
-    </div>
-
-    <div class="controls">
-      <label>
-        Min Margin Guardrail (%):
-        <input type="number" id="minMarginInput" value="20" min="0" max="80" step="1" style="width:68px;" />
-      </label>
-      <label>
-        Filter:
-        <select id="statusFilter">
-          <option value="ALL">All Products (8)</option>
-          <option value="Overpriced">Overpriced Only</option>
-          <option value="Underpriced">Underpriced Only</option>
-          <option value="Competitive">Competitive Only</option>
-        </select>
-      </label>
-      <label>catalogue.csv <input type="file" id="catCsvInput" accept=".csv" /></label>
-      <label>competitor_listing.csv <input type="file" id="compCsvInput" accept=".csv" /></label>
-      <label>sales_history.csv <input type="file" id="salesCsvInput" accept=".csv" /></label>
-      <button id="resetBtn" type="button">Reset Starter Data</button>
-    </div>
-
-    <div class="metrics" id="metricsBar"></div>
-    <div class="highlights" id="highlightsBox"></div>
-
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>Product &amp; Pack</th>
-            <th>Cost / Price / Stock</th>
-            <th>90d Sales &amp; Trend</th>
-            <th>Your Unit Price</th>
-            <th>Market Unit (Low / Med / High)</th>
-            <th>Sources &amp; Dates</th>
-            <th>Position &amp; Decision</th>
-            <th>Recommended Price &amp; Guardrail</th>
-            <th>Why (Plain Language)</th>
-            <th>Action</th>
-          </tr>
-        </thead>
-        <tbody id="tableBody"></tbody>
-      </table>
-    </div>
-
-    <section class="sim-box" id="simBox">
-      <h3>What-If Price Simulator</h3>
-      <div id="simContent"></div>
-    </section>
-  </main>
-
-  <script>
-    const RAW_CATALOGUE = `sku,product_name,category,pack_size,unit,cost_inr,current_price_inr,stock_units
+<main>
+<header>
+  <h1>PricePulse</h1>
+  <h3>Smart pricing for GreenLeaf Organics</h3>
+  <div class="muted">Unit-price benchmarking, margin guardrails and what-if profit simulation</div>
+</header>
+<div class="box banner"><strong>Data transparency (mocked starter data):</strong> Synthetic files from <code>sample-data/price-pulse/</code>: catalogue.csv, competitor_listing.csv (observed 2026-12-04 to 2026-12-05) and sales_history.csv (2026-09 to 2026-11). Not live scraped feeds.</div>
+<div class="box controls">
+  <label>Min margin (%) <input type="number" id="minMarginInput" value="20" min="0" max="80" style="width:80px"></label>
+  <label>Show <select id="statusFilter"><option value="ALL">All products</option><option>Overpriced</option><option>Underpriced</option><option>Competitive</option></select></label>
+  <button id="resetBtn">Reset starter data</button>
+  <details><summary>Upload your own CSV files</summary>
+    <p><label>catalogue.csv <input type="file" id="catCsvInput" accept=".csv"></label></p>
+    <p><label>competitor_listing.csv <input type="file" id="compCsvInput" accept=".csv"></label></p>
+    <p><label>sales_history.csv <input type="file" id="salesCsvInput" accept=".csv"></label></p>
+  </details>
+</div>
+<div class="metrics" id="metricsBar"></div>
+<div class="grid" id="grid"></div>
+<section class="box" id="simBox"><h2>What-if price simulator</h2><div id="simContent"></div></section>
+</main>
+<script>
+const RAW_CATALOGUE = `sku,product_name,category,pack_size,unit,cost_inr,current_price_inr,stock_units
 GL001,Organic Turmeric Powder,Spices,200,g,78,149,320
 GL002,Organic Jaggery Powder,Sweeteners,500,g,62,99,540
 GL003,Cold Pressed Groundnut Oil,Oils,1000,ml,235,399,150
@@ -247,7 +73,7 @@ GL006,Organic Brown Rice,Grains,1000,g,82,145,600
 GL007,A2 Cow Ghee,Dairy,500,ml,520,749,70
 GL008,Organic Rolled Oats,Grains,500,g,70,189,260`;
 
-    const RAW_COMPETITORS = `competitor,listing_title,pack_size,unit,price_inr,in_stock,observed_date
+const RAW_COMPETITORS = `competitor,listing_title,pack_size,unit,price_inr,in_stock,observed_date
 FarmRoot,Organic Haldi (Turmeric) Powder 200g,200,g,155,true,2026-12-05
 PureBasket,Turmeric Powder Organic,100,g,82,true,2026-12-05
 DesiHarvest,Organic Turmeric Powder Pouch,500,g,340,true,2026-12-04
@@ -270,7 +96,7 @@ FarmRoot,Rolled Oats Organic 500g,500,g,139,true,2026-12-05
 PureBasket,Organic Oats Rolled,1000,g,255,true,2026-12-05
 DesiHarvest,Rolled Oats,500,g,145,true,2026-12-04`;
 
-    const RAW_SALES = `sku,month,units_sold,price_inr
+const RAW_SALES = `sku,month,units_sold,price_inr
 GL001,2026-09,210,149
 GL001,2026-10,225,149
 GL001,2026-11,218,149
@@ -296,304 +122,203 @@ GL008,2026-09,140,189
 GL008,2026-10,96,189
 GL008,2026-11,70,189`;
 
-    function parseCsv(text) {
-      const rows = text.trim().split(/\r?\n/).filter(Boolean);
-      const headers = rows[0].split(",").map(h => h.trim());
-      return rows.slice(1).map(line => {
-        const parts = line.split(",").map(p => p.trim());
-        const obj = {};
-        headers.forEach((h, i) => { obj[h] = parts[i] ?? ""; });
-        return obj;
-      });
+const $ = id => document.getElementById(id);
+
+function parseCsv(text) {
+  const rows = text.trim().split(/\r?\n/).filter(Boolean);
+  const headers = rows[0].split(",").map(h => h.trim());
+  return rows.slice(1).map(line => {
+    const parts = line.split(",").map(p => p.trim().replace(/[<>]/g, ""));
+    const obj = {};
+    headers.forEach((h, i) => obj[h] = parts[i] ?? "");
+    return obj;
+  });
+}
+
+function matchCompetitors(product, compRows) {
+  const name = product.name.toLowerCase();
+  const rules = [["turmeric","haldi"],["jaggery","gud"],["groundnut","peanut"],["moong"],["honey"],["brown rice"],["ghee"],["oats"]];
+  const keywords = rules.find(r => name.includes(r[0])) || name.split(/\s+/).filter(w => w.length > 3);
+  return compRows
+    .filter(c => c.unit === product.unit)
+    .filter(c => keywords.some(k => c.listing_title.toLowerCase().includes(k)))
+    .map(c => ({
+      seller: c.competitor,
+      title: c.listing_title,
+      packQty: Number(c.pack_size) || 1,
+      price: Number(c.price_inr) || 0,
+      inStock: c.in_stock.toLowerCase() === "true",
+      sourceDate: c.observed_date || "unknown"
+    }));
+}
+
+function buildProducts(catText, compText, salesText) {
+  const compRows = parseCsv(compText);
+  const salesBySku = {};
+  parseCsv(salesText).forEach(s => (salesBySku[s.sku] ||= []).push({ month: s.month, units: Number(s.units_sold) || 0 }));
+  return parseCsv(catText).map(r => {
+    const series = (salesBySku[r.sku] || []).sort((a, b) => a.month.localeCompare(b.month));
+    let trend = "steady";
+    if (series.length >= 2) {
+      const first = series[0].units, last = series[series.length - 1].units;
+      if (last < first * 0.85) trend = "falling";
+      else if (last > first * 1.15) trend = "rising";
     }
-
-    function matchCompetitors(product, compRows) {
-      const nameLower = product.name.toLowerCase();
-      let keywords = [];
-      if (nameLower.includes("turmeric")) keywords = ["turmeric", "haldi"];
-      else if (nameLower.includes("jaggery")) keywords = ["jaggery", "gud"];
-      else if (nameLower.includes("groundnut")) keywords = ["groundnut", "peanut"];
-      else if (nameLower.includes("moong")) keywords = ["moong"];
-      else if (nameLower.includes("honey")) keywords = ["honey"];
-      else if (nameLower.includes("brown rice")) keywords = ["brown rice"];
-      else if (nameLower.includes("ghee")) keywords = ["ghee"];
-      else if (nameLower.includes("oats")) keywords = ["oats"];
-      else keywords = nameLower.split(/\s+/).filter(w => w.length > 3);
-
-      return compRows
-        .filter(c => c.unit === product.unit)
-        .filter(c => keywords.some(k => c.listing_title.toLowerCase().includes(k)))
-        .map(c => ({
-          seller: c.competitor,
-          title: c.listing_title,
-          packQty: Number(c.pack_size) || 1,
-          price: Number(c.price_inr) || 0,
-          inStock: c.in_stock.toLowerCase() === "true",
-          sourceDate: c.observed_date || "unknown"
-        }));
-    }
-
-    function buildProducts(catText, compText, salesText) {
-      const catRows = parseCsv(catText);
-      const compRows = parseCsv(compText);
-      const salesRows = parseCsv(salesText);
-      const salesBySku = {};
-      salesRows.forEach(s => {
-        if (!salesBySku[s.sku]) salesBySku[s.sku] = [];
-        salesBySku[s.sku].push({ month: s.month, units: Number(s.units_sold) || 0 });
-      });
-
-      return catRows.map(r => {
-        const sku = r.sku;
-        const series = (salesBySku[sku] || []).sort((a, b) => a.month.localeCompare(b.month));
-        const total90d = series.reduce((acc, x) => acc + x.units, 0);
-        let trend = "steady";
-        if (series.length >= 2) {
-          const first = series[0].units;
-          const last = series[series.length - 1].units;
-          if (last < first * 0.85) trend = "falling";
-          else if (last > first * 1.15) trend = "rising";
-        }
-        const prod = {
-          id: sku,
-          name: r.product_name,
-          category: r.category,
-          packQty: Number(r.pack_size) || 1,
-          unit: r.unit || "g",
-          cost: Number(r.cost_inr) || 0,
-          price: Number(r.current_price_inr) || 0,
-          stock: Number(r.stock_units) || 0,
-          unitsSold90d: total90d,
-          salesTrend: trend,
-          seriesText: series.map(x => `${x.month}: ${x.units}`).join(" | "),
-          decision: "Pending",
-          competitors: []
-        };
-        prod.competitors = matchCompetitors(prod, compRows);
-        return prod;
-      });
-    }
-
-    let state = {
-      catText: RAW_CATALOGUE,
-      compText: RAW_COMPETITORS,
-      salesText: RAW_SALES,
-      products: [],
-      selectedSimId: "GL005",
-      simPriceOverride: null
+    const prod = {
+      id: r.sku, name: r.product_name, category: r.category,
+      packQty: Number(r.pack_size) || 1, unit: r.unit || "g",
+      cost: Number(r.cost_inr) || 0, price: Number(r.current_price_inr) || 0,
+      stock: Number(r.stock_units) || 0,
+      unitsSold90d: series.reduce((t, x) => t + x.units, 0),
+      salesTrend: trend,
+      seriesText: series.map(x => `${x.month}: ${x.units}`).join(" | "),
+      decision: "Pending"
     };
+    prod.competitors = matchCompetitors(prod, compRows);
+    return prod;
+  });
+}
 
-    function reloadAll() {
-      state.products = buildProducts(state.catText, state.compText, state.salesText);
-      state.selectedSimId = state.products.some(p => p.id === "GL005") ? "GL005" : (state.products[0]?.id || "");
-      state.simPriceOverride = null;
-      render();
-    }
+const state = { catText: RAW_CATALOGUE, compText: RAW_COMPETITORS, salesText: RAW_SALES, products: [], selectedSimId: "GL005", simPriceOverride: null };
 
-    function median(arr) {
-      const sorted = [...arr].sort((a, b) => a - b);
-      const mid = Math.floor(sorted.length / 2);
-      return sorted.length % 2 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
-    }
+function reloadAll() {
+  state.products = buildProducts(state.catText, state.compText, state.salesText);
+  state.selectedSimId = state.products.some(p => p.id === "GL005") ? "GL005" : (state.products[0]?.id || "");
+  state.simPriceOverride = null;
+  render();
+}
 
-    function analyzeProduct(item, minMarginPct) {
-      const myUnitPrice = item.price / item.packQty;
-      const compUnitPrices = item.competitors.map(c => c.price / c.packQty).filter(v => v > 0);
-      const lowUnit = compUnitPrices.length ? Math.min(...compUnitPrices) : myUnitPrice;
-      const highUnit = compUnitPrices.length ? Math.max(...compUnitPrices) : myUnitPrice;
-      const medUnit = compUnitPrices.length ? median(compUnitPrices) : myUnitPrice;
+function median(arr) {
+  const s = [...arr].sort((a, b) => a - b), m = Math.floor(s.length / 2);
+  return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
+}
 
-      const marginDecimal = Math.min(0.95, Math.max(0, minMarginPct / 100));
-      const floorPrice = item.cost / (1 - marginDecimal);
-      const currentMarginPct = item.price > 0 ? ((item.price - item.cost) / item.price) * 100 : 0;
+function analyzeProduct(item, minMarginPct) {
+  const myUnitPrice = item.price / item.packQty;
+  const units = item.competitors.map(c => c.price / c.packQty).filter(v => v > 0);
+  const lowUnit = units.length ? Math.min(...units) : myUnitPrice;
+  const highUnit = units.length ? Math.max(...units) : myUnitPrice;
+  const medUnit = units.length ? median(units) : myUnitPrice;
+  const floorPrice = item.cost / (1 - Math.min(0.95, Math.max(0, minMarginPct / 100)));
+  const currentMarginPct = item.price > 0 ? (item.price - item.cost) / item.price * 100 : 0;
+  let status = "Competitive", targetPrice = item.price, reason;
 
-      let status = "Competitive";
-      let targetPrice = item.price;
-      let reason = "";
+  if (myUnitPrice > medUnit * 1.1 && item.salesTrend === "falling") {
+    status = "Overpriced";
+    targetPrice = medUnit * item.packQty;
+    reason = `Unit price (₹${myUnitPrice.toFixed(2)}/${item.unit}) is above market median (₹${medUnit.toFixed(2)}/${item.unit}) and 3-month sales are falling (${item.seriesText}). Lowering toward market median supports demand.`;
+  } else if (myUnitPrice < medUnit * 0.9 && (item.salesTrend === "rising" || currentMarginPct < minMarginPct + 8)) {
+    status = "Underpriced";
+    targetPrice = medUnit * 0.95 * item.packQty;
+    reason = `Unit price (₹${myUnitPrice.toFixed(2)}/${item.unit}) is below market median (₹${medUnit.toFixed(2)}/${item.unit}) with ${item.salesTrend} sales (${item.seriesText}) and ${currentMarginPct.toFixed(1)}% gross margin. Raising toward market median lifts profit.`;
+  } else {
+    targetPrice = Math.max(item.price, floorPrice);
+    reason = `Unit price (₹${myUnitPrice.toFixed(2)}/${item.unit}) sits near market median (₹${medUnit.toFixed(2)}/${item.unit}) with ${item.salesTrend} demand. Keep price steady while respecting the ${minMarginPct}% minimum gross margin guardrail.`;
+  }
 
-      if (myUnitPrice > medUnit * 1.1 && item.salesTrend === "falling") {
-        status = "Overpriced";
-        targetPrice = medUnit * item.packQty;
-        reason = `Unit price (₹${myUnitPrice.toFixed(2)}/${item.unit}) is above market median (₹${medUnit.toFixed(2)}/${item.unit}) and 3-month sales are falling (${item.seriesText}). Lowering toward market median supports demand.`;
-      } else if (myUnitPrice < medUnit * 0.9 && (item.salesTrend === "rising" || currentMarginPct < minMarginPct + 8)) {
-        status = "Underpriced";
-        targetPrice = medUnit * 0.95 * item.packQty;
-        reason = `Unit price (₹${myUnitPrice.toFixed(2)}/${item.unit}) is below market median (₹${medUnit.toFixed(2)}/${item.unit}) with ${item.salesTrend} sales (${item.seriesText}) and ${currentMarginPct.toFixed(1)}% gross margin. Raising toward market median lifts profit.`;
-      } else {
-        targetPrice = Math.max(item.price, floorPrice);
-        reason = `Unit price (₹${myUnitPrice.toFixed(2)}/${item.unit}) sits near market median (₹${medUnit.toFixed(2)}/${item.unit}) with ${item.salesTrend} demand. Keep price steady while respecting the ${minMarginPct}% minimum gross margin guardrail.`;
-      }
+  const guardedPrice = Math.max(targetPrice, floorPrice);
+  if (guardedPrice > targetPrice + 0.01) reason += ` Adjusted up to ₹${guardedPrice.toFixed(2)} so margin stays at or above ${minMarginPct}%.`;
+  const recMarginPct = guardedPrice > 0 ? (guardedPrice - item.cost) / guardedPrice * 100 : 0;
+  return { myUnitPrice, lowUnit, medUnit, highUnit, floorPrice, currentMarginPct, guardedPrice, recMarginPct, compliant: recMarginPct >= minMarginPct - 0.05, status, reason };
+}
 
-      const guardedPrice = Math.max(targetPrice, floorPrice);
-      if (guardedPrice > targetPrice + 0.01) {
-        reason += ` Adjusted up to ₹${guardedPrice.toFixed(2)} so margin stays at or above ${minMarginPct}%.`;
-      }
+const margin = () => Math.max(0, Number($("minMarginInput").value) || 0);
 
-      const recMarginPct = guardedPrice > 0 ? ((guardedPrice - item.cost) / guardedPrice) * 100 : 0;
-      const compliant = recMarginPct >= minMarginPct - 0.05;
+function card(item, a) {
+  const rec = a.guardedPrice / item.packQty;
+  const min = Math.min(a.lowUnit, a.myUnitPrice, rec) * 0.95;
+  const max = Math.max(a.highUnit, a.myUnitPrice, rec) * 1.05;
+  const x = v => (v - min) / (max - min || 1) * 100;
+  const sources = item.competitors.map(c => `<p><strong>${c.seller}</strong>: ${c.packQty}${item.unit} for ₹${c.price} (₹${(c.price / c.packQty).toFixed(2)}/${item.unit})<br><span class="muted">${c.title}. ${c.inStock ? "In stock" : "Out of stock"}, ${c.sourceDate}</span></p>`).join("") || `<p class="muted">No matching competitor rows</p>`;
+  const on = d => item.decision === d ? "on" : "";
+  return `<article class="card ${a.status}">
+    <div class="row"><div><h3>${item.name}</h3><div class="muted">${item.id}, ${item.category}, ${item.packQty} ${item.unit}</div></div><span class="tag">${a.status}</span></div>
+    <div class="rec"><div class="muted">Recommended price</div><strong>₹${a.guardedPrice.toFixed(2)}</strong> <span class="muted">now ₹${item.price}</span>
+      <div class="muted">Margin ${a.recMarginPct.toFixed(1)}%, floor ₹${a.floorPrice.toFixed(2)}</div></div>
+    <div class="ladder"><i style="left:${x(a.lowUnit)}%;width:${x(a.highUnit) - x(a.lowUnit)}%"></i><b class="s" style="left:${x(rec)}%"></b><b style="left:${x(a.myUnitPrice)}%"></b></div>
+    <div class="muted"><span style="color:var(--c)">● You ₹${a.myUnitPrice.toFixed(2)}</span> &nbsp; ○ Suggested ₹${rec.toFixed(2)} per ${item.unit}<br>Market: low ₹${a.lowUnit.toFixed(2)}, median ₹${a.medUnit.toFixed(2)}, high ₹${a.highUnit.toFixed(2)}</div>
+    <p>Cost ₹${item.cost}, margin ${a.currentMarginPct.toFixed(1)}%, stock ${item.stock}<br>90-day sales <strong>${item.unitsSold90d}</strong>, ${item.salesTrend}<br><span class="muted">${item.seriesText}</span></p>
+    <details><summary>Why this price?</summary><p>${a.reason}</p></details>
+    <details><summary>Competitor sources (${item.competitors.length})</summary>${sources}</details>
+    <div class="muted">Decision: ${item.decision}</div>
+    <button class="accept ${on("Accepted")}" onclick="setDecision('${item.id}','Accepted')">Accept</button>
+    <button class="reject ${on("Rejected")}" onclick="setDecision('${item.id}','Rejected')">Reject</button>
+    <button class="primary" onclick="openSim('${item.id}')">Simulate</button>
+  </article>`;
+}
 
-      return { myUnitPrice, lowUnit, medUnit, highUnit, floorPrice, currentMarginPct, guardedPrice, recMarginPct, compliant, status, reason };
-    }
+function render() {
+  const m = margin(), filter = $("statusFilter").value;
+  const all = state.products.map(item => ({ item, a: analyzeProduct(item, m) }));
+  let ok = 0, base = 0, accepted = 0, over = 0, under = 0;
+  all.forEach(({ item, a }) => {
+    if (a.compliant) ok++;
+    base += (item.price - item.cost) * item.unitsSold90d;
+    accepted += ((item.decision === "Accepted" ? a.guardedPrice : item.price) - item.cost) * item.unitsSold90d;
+    if (a.status === "Overpriced") over++;
+    if (a.status === "Underpriced") under++;
+  });
+  $("grid").innerHTML = all.filter(({ a }) => filter === "ALL" || a.status === filter).map(({ item, a }) => card(item, a)).join("");
+  const pct = all.length ? (ok / all.length * 100).toFixed(0) : 100;
+  const delta = accepted - base;
+  $("metricsBar").innerHTML = [
+    ["Guardrail compliance", `${pct}% (${ok}/${all.length})`],
+    ["Overpriced / underpriced", `${over} / ${under}`],
+    ["90-day gross profit now", `₹${base.toFixed(0)}`],
+    ["With accepted prices", `₹${accepted.toFixed(0)} (${delta >= 0 ? "+" : ""}${delta.toFixed(0)})`]
+  ].map(([k, v]) => `<div class="box"><span class="muted">${k}</span><strong>${v}</strong></div>`).join("");
+  renderSimulator(m);
+}
 
-    function render() {
-      const minMarginPct = Math.max(0, Number(document.getElementById("minMarginInput").value) || 0);
-      const filterVal = document.getElementById("statusFilter").value;
-      const tbody = document.getElementById("tableBody");
-      tbody.innerHTML = "";
+function renderSimulator(m) {
+  const item = state.products.find(p => p.id === state.selectedSimId) || state.products[0];
+  if (!item) return;
+  const a = analyzeProduct(item, m);
+  const price = state.simPriceOverride ?? Number(a.guardedPrice.toFixed(2));
+  const pct = price > 0 ? (price - item.cost) / price * 100 : 0;
+  const profit = (price - item.cost) * item.unitsSold90d;
+  const base = (item.price - item.cost) * item.unitsSold90d;
+  const diff = profit - base;
+  const bad = pct < m - 0.05;
+  $("simContent").innerHTML = `
+    <p><select id="simSelect" aria-label="Product">${state.products.map(p => `<option value="${p.id}" ${p.id === item.id ? "selected" : ""}>${p.id}: ${p.name}</option>`).join("")}</select></p>
+    <div class="muted">Cost ₹${item.cost}, current ₹${item.price}, floor ₹${a.floorPrice.toFixed(2)}</div>
+    <input type="range" id="simRange" aria-label="Test price slider" step="0.01" min="${Math.floor(item.cost)}" max="${Math.ceil(Math.max(item.price, a.floorPrice, price) * 1.5)}" value="${price}">
+    <label>Test price (₹) <input type="number" id="simInput" step="0.01" value="${price}" style="width:110px"></label>
+    <button id="floorBtn">Test floor</button>
+    <p class="${bad ? "bad" : "good"}"><strong>Margin ${pct.toFixed(1)}%: ${bad ? "below" : "meets"} the ${m}% guardrail</strong></p>
+    <p>90-day gross profit at ${item.unitsSold90d} units: <strong>₹${profit.toFixed(0)}</strong> (baseline ₹${base.toFixed(0)}, ${diff >= 0 ? "+" : ""}${diff.toFixed(0)})</p>`;
+  const set = v => { if (Number(v) > 0) { state.simPriceOverride = Number(v); renderSimulator(margin()); } };
+  $("simSelect").onchange = e => { state.selectedSimId = e.target.value; state.simPriceOverride = null; renderSimulator(margin()); };
+  $("simRange").onchange = e => set(e.target.value);
+  $("simRange").oninput = e => $("simInput").value = e.target.value;
+  $("simInput").onchange = e => set(e.target.value);
+  $("floorBtn").onclick = () => set(a.floorPrice.toFixed(2));
+}
 
-      let compliantCount = 0;
-      let baselineProfit90d = 0;
-      let acceptedProfit90d = 0;
-      const overItems = [];
-      const underItems = [];
-
-      const analyzedAll = state.products.map(item => ({ item, a: analyzeProduct(item, minMarginPct) }));
-
-      analyzedAll.forEach(({ item, a }) => {
-        if (a.compliant) compliantCount++;
-        baselineProfit90d += (item.price - item.cost) * item.unitsSold90d;
-        const activePrice = item.decision === "Accepted" ? a.guardedPrice : item.price;
-        acceptedProfit90d += (activePrice - item.cost) * item.unitsSold90d;
-        if (a.status === "Overpriced") overItems.push(`${item.id} (${item.name})`);
-        if (a.status === "Underpriced") underItems.push(`${item.id} (${item.name})`);
-      });
-
-      const filtered = analyzedAll.filter(({ a }) => filterVal === "ALL" || a.status === filterVal);
-
-      filtered.forEach(({ item, a }) => {
-        const badgeClass = a.status === "Overpriced" ? "tag-over" : a.status === "Underpriced" ? "tag-under" : "tag-comp";
-        const sourcesHtml = item.competitors.length
-          ? item.competitors.map(c =>
-              `<div><strong>${c.seller}</strong> (${c.packQty}${item.unit}: ₹${c.price}, unit ₹${(c.price / c.packQty).toFixed(2)}/${item.unit})<br/><span class="muted">Title: ${c.title} | Stock: ${c.inStock ? "In stock" : "Out of stock"} | Date: ${c.sourceDate}</span></div>`
-            ).join("<hr style='border:0;border-top:1px solid #e2e8f0;margin:5px 0;'/>")
-          : `<span class="muted">No matching unit competitor rows</span>`;
-
-        const tr = document.createElement("tr");
-        tr.innerHTML = `
-          <td><strong>${item.name}</strong><br/><span class="muted">${item.id} • ${item.category} • Pack: ${item.packQty} ${item.unit}</span></td>
-          <td>Cost: ₹${item.cost}<br/>Price: ₹${item.price}<br/>Margin: ${a.currentMarginPct.toFixed(1)}%<br/>Stock: ${item.stock}</td>
-          <td><strong>${item.unitsSold90d}</strong> units<br/>Trend: <strong>${item.salesTrend}</strong><br/><span class="muted">${item.seriesText}</span></td>
-          <td><strong>₹${a.myUnitPrice.toFixed(2)}</strong> / ${item.unit}</td>
-          <td>Low: ₹${a.lowUnit.toFixed(2)}<br/><strong>Med: ₹${a.medUnit.toFixed(2)}</strong><br/>High: ₹${a.highUnit.toFixed(2)} / ${item.unit}</td>
-          <td>${sourcesHtml}</td>
-          <td><span class="${badgeClass}">${a.status}</span><br/><span class="muted">Decision:</span> <strong>${item.decision}</strong></td>
-          <td><strong>₹${a.guardedPrice.toFixed(2)}</strong><br/>Margin: ${a.recMarginPct.toFixed(1)}%<br/><span class="muted">Floor: ₹${a.floorPrice.toFixed(2)}</span></td>
-          <td>${a.reason}</td>
-          <td>
-            <button class="btn-accept" onclick="setDecision('${item.id}', 'Accepted')">Accept</button>
-            <button class="btn-reject" onclick="setDecision('${item.id}', 'Rejected')">Reject</button>
-            <button class="btn-primary" onclick="openSim('${item.id}')">Simulate</button>
-          </td>
-        `;
-        tbody.appendChild(tr);
-      });
-
-      const compliancePct = state.products.length ? ((compliantCount / state.products.length) * 100).toFixed(0) : 100;
-      const profitDelta = acceptedProfit90d - baselineProfit90d;
-
-      document.getElementById("metricsBar").innerHTML = `
-        <div class="card"><span>Guardrail Compliance (Measured)</span><strong>${compliancePct}% (${compliantCount}/${state.products.length})</strong></div>
-        <div class="card"><span>Overpriced / Underpriced Found</span><strong>${overItems.length} Over / ${underItems.length} Under</strong></div>
-        <div class="card"><span>90d Gross Profit (Current)</span><strong>₹${baselineProfit90d.toFixed(0)}</strong></div>
-        <div class="card"><span>90d Gross Profit (Simulated Accepted)</span><strong>₹${acceptedProfit90d.toFixed(0)} (${profitDelta >= 0 ? "+" : ""}₹${profitDelta.toFixed(0)})</strong></div>
-      `;
-
-      document.getElementById("highlightsBox").innerHTML = `
-        <strong>Demo Scenario Callouts (GreenLeaf Organics):</strong><br/>
-        • <strong>Overpriced Flagged:</strong> ${overItems.length ? overItems.join(", ") : "None"}<br/>
-        • <strong>Underpriced Flagged:</strong> ${underItems.length ? underItems.join(", ") : "None"}
-      `;
-
-      renderSimulator(minMarginPct);
-    }
-
-    function renderSimulator(minMarginPct) {
-      const item = state.products.find(p => p.id === state.selectedSimId) || state.products[0];
-      if (!item) return;
-      const a = analyzeProduct(item, minMarginPct);
-      const defaultPrice = Number(a.guardedPrice.toFixed(2));
-      const testPrice = state.simPriceOverride !== null ? state.simPriceOverride : defaultPrice;
-      const testMarginPct = testPrice > 0 ? ((testPrice - item.cost) / testPrice) * 100 : 0;
-      const belowGuardrail = testMarginPct < minMarginPct - 0.05;
-      const simProfit90d = (testPrice - item.cost) * item.unitsSold90d;
-      const baseProfit90d = (item.price - item.cost) * item.unitsSold90d;
-      const profitDiff = simProfit90d - baseProfit90d;
-
-      const optionsHtml = state.products
-        .map(p => `<option value="${p.id}" ${p.id === item.id ? "selected" : ""}>${p.id} — ${p.name}</option>`)
-        .join("");
-
-      document.getElementById("simContent").innerHTML = `
-        <div style="margin-bottom:10px;">
-          <label><strong>Product to Simulate:</strong> <select id="simProductSelect">${optionsHtml}</select></label>
-        </div>
-        <p><strong>${item.name} (${item.id})</strong> — Cost: ₹${item.cost}, Current Price: ₹${item.price}, Guardrail Floor (${minMarginPct}% margin): <strong>₹${a.floorPrice.toFixed(2)}</strong></p>
-        <label><strong>Test Price (₹):</strong> <input type="text" inputmode="decimal" id="simPriceInput" value="${testPrice}" style="width:105px;" /></label>
-        <button class="btn-primary" id="applySimBtn" type="button">Run Simulation</button>
-        <button id="floorSimBtn" type="button">Test Guardrail Floor (₹${a.floorPrice.toFixed(2)})</button>
-        <div style="margin-top:12px;padding:12px;background:#f8fafc;border-radius:8px;border:1px solid #e2e8f0;">
-          Simulated Price: <strong>₹${testPrice.toFixed(2)}</strong> &nbsp;|&nbsp;
-          Simulated Gross Margin: <strong>${testMarginPct.toFixed(1)}%</strong>
-          ${belowGuardrail ? `<span class="tag-over">Below ${minMarginPct}% Guardrail</span>` : `<span class="tag-comp">Meets Guardrail</span>`}
-          <br/>
-          Simulated 90d Gross Profit (at constant ${item.unitsSold90d} units): <strong>₹${simProfit90d.toFixed(0)}</strong>
-          (vs ₹${baseProfit90d.toFixed(0)} baseline; <strong>${profitDiff >= 0 ? "+" : ""}₹${profitDiff.toFixed(0)}</strong>)
-        </div>
-      `;
-
-      const priceInput = document.getElementById("simPriceInput");
-      function runSimNow() {
-        const cleaned = String(priceInput.value).replace(/[^0-9.]/g, "");
-        const val = parseFloat(cleaned);
-        if (Number.isFinite(val) && val > 0) {
-          state.simPriceOverride = val;
-          render();
-        }
-      }
-
-      document.getElementById("simProductSelect").onchange = (e) => {
-        state.selectedSimId = e.target.value;
-        state.simPriceOverride = null;
-        render();
-      };
-      document.getElementById("applySimBtn").onclick = runSimNow;
-      priceInput.onkeydown = (e) => { if (e.key === "Enter") { e.preventDefault(); runSimNow(); } };
-      document.getElementById("floorSimBtn").onclick = () => {
-        state.simPriceOverride = Number(a.floorPrice.toFixed(2));
-        render();
-      };
-    }
-
-    window.setDecision = (id, decision) => {
-      const p = state.products.find(x => x.id === id);
-      if (p) { p.decision = decision; render(); }
-    };
-
-    window.openSim = (id) => {
-      state.selectedSimId = id;
-      state.simPriceOverride = null;
-      render();
-      const box = document.getElementById("simBox");
-      if (box) box.scrollIntoView({ behavior: "smooth", block: "start" });
-    };
-
-    function bindCsv(inputId, key) {
-      document.getElementById(inputId).addEventListener("change", e => {
-        const file = e.target.files[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = () => { state[key] = reader.result; reloadAll(); };
-        reader.readAsText(file);
-      });
-    }
-
-    bindCsv("catCsvInput", "catText");
-    bindCsv("compCsvInput", "compText");
-    bindCsv("salesCsvInput", "salesText");
-    document.getElementById("minMarginInput").addEventListener("input", render);
-    document.getElementById("statusFilter").addEventListener("change", render);
-    document.getElementById("resetBtn").addEventListener("click", reloadAll);
-    reloadAll();
-  </script>
+window.setDecision = (id, decision) => {
+  const p = state.products.find(x => x.id === id);
+  if (p) { p.decision = decision; render(); }
+};
+window.openSim = id => {
+  state.selectedSimId = id;
+  state.simPriceOverride = null;
+  renderSimulator(margin());
+  $("simBox").scrollIntoView({ behavior: "smooth" });
+};
+[["catCsvInput","catText"],["compCsvInput","compText"],["salesCsvInput","salesText"]].forEach(([id, key]) => {
+  $(id).onchange = e => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => { state[key] = reader.result; reloadAll(); };
+    reader.readAsText(file);
+  };
+});
+$("minMarginInput").oninput = render;
+$("statusFilter").onchange = render;
+$("resetBtn").onclick = reloadAll;
+reloadAll();
+</script>
 </body>
 </html>

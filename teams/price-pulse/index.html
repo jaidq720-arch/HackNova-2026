@@ -3,82 +3,238 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PricePulse — Smart Pricing Intelligence for Small Businesses</title>
+  <title>PricePulse — Smart Pricing Intelligence</title>
   <style>
-    body { font-family: Arial, sans-serif; margin: 16px; background: #f6f8fa; color: #1f2328; }
-    .banner { background: #fff8c5; border: 1px solid #d4a72c; padding: 10px 14px; border-radius: 6px; margin-bottom: 14px; font-size: 13px; }
-    .controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; background: #fff; padding: 12px 14px; border-radius: 8px; border: 1px solid #d0d7de; margin-bottom: 14px; font-size: 13px; }
-    .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin-bottom: 14px; }
-    .card { background: #fff; border: 1px solid #d0d7de; border-radius: 8px; padding: 12px; }
-    .card strong { display: block; font-size: 17px; margin-top: 4px; }
-    .highlights { background: #fff; border: 1px solid #d0d7de; border-radius: 8px; padding: 12px 14px; margin-bottom: 14px; font-size: 13px; }
-    .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid #d0d7de; min-width: 900px; }
-    th, td { border: 1px solid #d0d7de; padding: 8px; text-align: left; font-size: 12px; vertical-align: top; }
-    th { background: #eef2f6; }
-    .tag-over { background: #ffebe9; color: #cf222e; padding: 2px 6px; border-radius: 4px; font-weight: bold; display: inline-block; }
-    .tag-under { background: #dafbe1; color: #1a7f37; padding: 2px 6px; border-radius: 4px; font-weight: bold; display: inline-block; }
-    .tag-comp { background: #ddf4ff; color: #0969da; padding: 2px 6px; border-radius: 4px; font-weight: bold; display: inline-block; }
-    .sim-box { background: #fff; border: 1px solid #d0d7de; border-radius: 8px; padding: 14px; margin-top: 16px; font-size: 13px; }
-    button { cursor: pointer; padding: 5px 8px; margin: 2px 2px 2px 0; font-size: 12px; }
-    .muted { color: #57606a; font-size: 11px; }
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-light: #f0fdfa;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .topbar {
+      background: linear-gradient(135deg, #0f766e 0%, #065f46 100%);
+      color: #fff;
+      padding: 20px 24px;
+      box-shadow: 0 2px 8px rgba(15, 118, 110, 0.2);
+    }
+    .topbar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-badge {
+      background: rgba(255,255,255,0.18);
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 0.4px;
+    }
+    .topbar h1 { margin: 0; font-size: 22px; font-weight: 700; }
+    .topbar p { margin: 2px 0 0; font-size: 13px; opacity: 0.9; }
+    .store-pill {
+      background: rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.28);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .container { max-width: 1280px; margin: 0 auto; padding: 18px 20px 40px; }
+    .banner {
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      color: #78350f;
+      padding: 10px 14px;
+      border-radius: 10px;
+      margin-bottom: 16px;
+      font-size: 12.5px;
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      background: var(--card);
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+      font-size: 13px;
+    }
+    .controls label { display: flex; align-items: center; gap: 6px; font-weight: 600; color: #334155; }
+    input[type="number"], input[type="text"], select {
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 13px;
+      background: #fff;
+      color: var(--text);
+    }
+    input[type="file"] { font-size: 12px; max-width: 175px; }
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+    }
+    .card span { font-size: 12px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.3px; }
+    .card strong { display: block; font-size: 20px; margin-top: 6px; color: var(--text); }
+    .highlights {
+      background: var(--primary-light);
+      border: 1px solid #99f6e4;
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      font-size: 13px;
+      color: #134e4a;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+    }
+    table { width: 100%; border-collapse: collapse; min-width: 960px; }
+    th, td { border-bottom: 1px solid var(--border); padding: 11px 10px; text-align: left; font-size: 12.5px; vertical-align: top; }
+    th {
+      background: #f1f5f9;
+      font-weight: 700;
+      color: #334155;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+    tr:hover td { background: #f8fafc; }
+    .tag-over { background: #fee2e2; color: #b91c1c; padding: 3px 8px; border-radius: 999px; font-weight: 700; font-size: 11px; display: inline-block; }
+    .tag-under { background: #dcfce7; color: #15803d; padding: 3px 8px; border-radius: 999px; font-weight: 700; font-size: 11px; display: inline-block; }
+    .tag-comp { background: #e0f2fe; color: #0369a1; padding: 3px 8px; border-radius: 999px; font-weight: 700; font-size: 11px; display: inline-block; }
+    .sim-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-top: 18px;
+      box-shadow: var(--shadow);
+      font-size: 13.5px;
+    }
+    .sim-box h3 { margin: 0 0 12px; font-size: 16px; color: var(--primary-dark); }
+    button {
+      cursor: pointer;
+      padding: 6px 11px;
+      margin: 2px 3px 2px 0;
+      font-size: 12px;
+      font-weight: 600;
+      border-radius: 7px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: #1e293b;
+      transition: all 0.15s ease;
+    }
+    button:hover { background: #f1f5f9; border-color: #94a3b8; }
+    .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .btn-primary:hover { background: var(--primary-dark); border-color: var(--primary-dark); }
+    .btn-accept { background: #ecfdf5; color: #047857; border-color: #6ee7b7; }
+    .btn-accept:hover { background: #d1fae5; }
+    .btn-reject { background: #fef2f2; color: #b91c1c; border-color: #fca5a5; }
+    .btn-reject:hover { background: #fee2e2; }
+    .muted { color: var(--muted); font-size: 11.5px; }
   </style>
 </head>
 <body>
-  <h1>PricePulse</h1>
-  <p><strong>Smart Pricing Intelligence for Small Businesses</strong> — Demo Store: <strong>GreenLeaf Organics</strong></p>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-badge">PRICEPULSE</span>
+        <div>
+          <h1>Smart Pricing Intelligence</h1>
+          <p>Unit-price benchmarking, margin guardrails &amp; what-if profit simulation</p>
+        </div>
+      </div>
+      <div class="store-pill">Demo Store: GreenLeaf Organics</div>
+    </div>
+  </header>
 
-  <div class="banner">
-    <strong>Data Transparency &amp; Sources (Mocked Starter Data):</strong> Uses synthetic starter files from <code>sample-data/price-pulse/</code> (<code>catalogue.csv</code>, <code>competitor_listing.csv</code> observed <code>2026-12-04</code> to <code>2026-12-05</code>, and <code>sales_history.csv</code> for <code>2026-09</code> to <code>2026-11</code>). Competitor listings are synthetic hackathon sample data, not live scraped feeds.
-  </div>
+  <main class="container">
+    <div class="banner">
+      <strong>Data Transparency &amp; Sources (Mocked Starter Data):</strong> Uses synthetic starter files from <code>sample-data/price-pulse/</code> (<code>catalogue.csv</code>, <code>competitor_listing.csv</code> observed <code>2026-12-04</code> to <code>2026-12-05</code>, and <code>sales_history.csv</code> for <code>2026-09</code> to <code>2026-11</code>). Competitor listings are synthetic hackathon sample data, not live scraped feeds.
+    </div>
 
-  <div class="controls">
-    <label>
-      Min Margin Guardrail (%):
-      <input type="number" id="minMarginInput" value="20" min="0" max="80" step="1" style="width:60px;" />
-    </label>
-    <label>
-      Filter:
-      <select id="statusFilter">
-        <option value="ALL">All Products (8)</option>
-        <option value="Overpriced">Overpriced Only</option>
-        <option value="Underpriced">Underpriced Only</option>
-        <option value="Competitive">Competitive Only</option>
-      </select>
-    </label>
-    <label>catalogue.csv: <input type="file" id="catCsvInput" accept=".csv" /></label>
-    <label>competitor_listing.csv: <input type="file" id="compCsvInput" accept=".csv" /></label>
-    <label>sales_history.csv: <input type="file" id="salesCsvInput" accept=".csv" /></label>
-    <button id="resetBtn" type="button">Reset Starter Data</button>
-  </div>
+    <div class="controls">
+      <label>
+        Min Margin Guardrail (%):
+        <input type="number" id="minMarginInput" value="20" min="0" max="80" step="1" style="width:68px;" />
+      </label>
+      <label>
+        Filter:
+        <select id="statusFilter">
+          <option value="ALL">All Products (8)</option>
+          <option value="Overpriced">Overpriced Only</option>
+          <option value="Underpriced">Underpriced Only</option>
+          <option value="Competitive">Competitive Only</option>
+        </select>
+      </label>
+      <label>catalogue.csv <input type="file" id="catCsvInput" accept=".csv" /></label>
+      <label>competitor_listing.csv <input type="file" id="compCsvInput" accept=".csv" /></label>
+      <label>sales_history.csv <input type="file" id="salesCsvInput" accept=".csv" /></label>
+      <button id="resetBtn" type="button">Reset Starter Data</button>
+    </div>
 
-  <div class="metrics" id="metricsBar"></div>
-  <div class="highlights" id="highlightsBox"></div>
+    <div class="metrics" id="metricsBar"></div>
+    <div class="highlights" id="highlightsBox"></div>
 
-  <div class="table-wrap">
-    <table>
-      <thead>
-        <tr>
-          <th>Product &amp; Pack</th>
-          <th>Cost / Price / Stock</th>
-          <th>90d Sales &amp; Trend</th>
-          <th>Your Unit Price</th>
-          <th>Market Unit (Low / Med / High)</th>
-          <th>Sources &amp; Dates</th>
-          <th>Position &amp; Decision</th>
-          <th>Recommended Price &amp; Guardrail</th>
-          <th>Why (Plain Language)</th>
-          <th>Action</th>
-        </tr>
-      </thead>
-      <tbody id="tableBody"></tbody>
-    </table>
-  </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Product &amp; Pack</th>
+            <th>Cost / Price / Stock</th>
+            <th>90d Sales &amp; Trend</th>
+            <th>Your Unit Price</th>
+            <th>Market Unit (Low / Med / High)</th>
+            <th>Sources &amp; Dates</th>
+            <th>Position &amp; Decision</th>
+            <th>Recommended Price &amp; Guardrail</th>
+            <th>Why (Plain Language)</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </div>
 
-  <div class="sim-box" id="simBox">
-    <h3>What-If Price Simulator</h3>
-    <div id="simContent"></div>
-  </div>
+    <section class="sim-box" id="simBox">
+      <h3>What-If Price Simulator</h3>
+      <div id="simContent"></div>
+    </section>
+  </main>
 
   <script>
     const RAW_CATALOGUE = `sku,product_name,category,pack_size,unit,cost_inr,current_price_inr,stock_units
@@ -309,7 +465,7 @@ GL008,2026-11,70,189`;
         const sourcesHtml = item.competitors.length
           ? item.competitors.map(c =>
               `<div><strong>${c.seller}</strong> (${c.packQty}${item.unit}: ₹${c.price}, unit ₹${(c.price / c.packQty).toFixed(2)}/${item.unit})<br/><span class="muted">Title: ${c.title} | Stock: ${c.inStock ? "In stock" : "Out of stock"} | Date: ${c.sourceDate}</span></div>`
-            ).join("<hr style='border:0;border-top:1px solid #eee;margin:4px 0;'/>")
+            ).join("<hr style='border:0;border-top:1px solid #e2e8f0;margin:5px 0;'/>")
           : `<span class="muted">No matching unit competitor rows</span>`;
 
         const tr = document.createElement("tr");
@@ -320,13 +476,13 @@ GL008,2026-11,70,189`;
           <td><strong>₹${a.myUnitPrice.toFixed(2)}</strong> / ${item.unit}</td>
           <td>Low: ₹${a.lowUnit.toFixed(2)}<br/><strong>Med: ₹${a.medUnit.toFixed(2)}</strong><br/>High: ₹${a.highUnit.toFixed(2)} / ${item.unit}</td>
           <td>${sourcesHtml}</td>
-          <td><span class="${badgeClass}">${a.status}</span><br/>Decision: <strong>${item.decision}</strong></td>
-          <td><strong>₹${a.guardedPrice.toFixed(2)}</strong><br/>Margin: ${a.recMarginPct.toFixed(1)}%<br/>Floor: ₹${a.floorPrice.toFixed(2)}</td>
+          <td><span class="${badgeClass}">${a.status}</span><br/><span class="muted">Decision:</span> <strong>${item.decision}</strong></td>
+          <td><strong>₹${a.guardedPrice.toFixed(2)}</strong><br/>Margin: ${a.recMarginPct.toFixed(1)}%<br/><span class="muted">Floor: ₹${a.floorPrice.toFixed(2)}</span></td>
           <td>${a.reason}</td>
           <td>
-            <button onclick="setDecision('${item.id}', 'Accepted')">Accept</button>
-            <button onclick="setDecision('${item.id}', 'Rejected')">Reject</button>
-            <button onclick="openSim('${item.id}')">Simulate</button>
+            <button class="btn-accept" onclick="setDecision('${item.id}', 'Accepted')">Accept</button>
+            <button class="btn-reject" onclick="setDecision('${item.id}', 'Rejected')">Reject</button>
+            <button class="btn-primary" onclick="openSim('${item.id}')">Simulate</button>
           </td>
         `;
         tbody.appendChild(tr);
@@ -368,15 +524,15 @@ GL008,2026-11,70,189`;
         .join("");
 
       document.getElementById("simContent").innerHTML = `
-        <div style="margin-bottom:8px;">
-          <label>Product to Simulate: <select id="simProductSelect">${optionsHtml}</select></label>
+        <div style="margin-bottom:10px;">
+          <label><strong>Product to Simulate:</strong> <select id="simProductSelect">${optionsHtml}</select></label>
         </div>
         <p><strong>${item.name} (${item.id})</strong> — Cost: ₹${item.cost}, Current Price: ₹${item.price}, Guardrail Floor (${minMarginPct}% margin): <strong>₹${a.floorPrice.toFixed(2)}</strong></p>
-        <label>Test Price (₹): <input type="text" inputmode="decimal" id="simPriceInput" value="${testPrice}" style="width:100px;" /></label>
-        <button id="applySimBtn" type="button">Run Simulation</button>
+        <label><strong>Test Price (₹):</strong> <input type="text" inputmode="decimal" id="simPriceInput" value="${testPrice}" style="width:105px;" /></label>
+        <button class="btn-primary" id="applySimBtn" type="button">Run Simulation</button>
         <button id="floorSimBtn" type="button">Test Guardrail Floor (₹${a.floorPrice.toFixed(2)})</button>
-        <div style="margin-top:10px;padding:10px;background:#f6f8fa;border-radius:6px;border:1px solid #d0d7de;">
-          Simulated Price: <strong>₹${testPrice.toFixed(2)}</strong> |
+        <div style="margin-top:12px;padding:12px;background:#f8fafc;border-radius:8px;border:1px solid #e2e8f0;">
+          Simulated Price: <strong>₹${testPrice.toFixed(2)}</strong> &nbsp;|&nbsp;
           Simulated Gross Margin: <strong>${testMarginPct.toFixed(1)}%</strong>
           ${belowGuardrail ? `<span class="tag-over">Below ${minMarginPct}% Guardrail</span>` : `<span class="tag-comp">Meets Guardrail</span>`}
           <br/>
